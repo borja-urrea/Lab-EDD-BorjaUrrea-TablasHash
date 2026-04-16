@@ -66,9 +66,9 @@ void insertMap(HashMap * map, char * key, void * value) {
     } //si es null significa que la posicion esta desocupada
     if (posicion > map -> capacity) return;
     
-    //if (map -> buckets[posicion] -> key != key)    
-    
-    
+    if (map -> buckets[posicion] -> key != key){
+        map -> buckets[posicion] -> key = key;
+    }
 }
 
 // 3. Implemente la función Pair * searchMap(HashMap * map, char * key), la cual retorna el Pair asociado a la clave ingresada. 
