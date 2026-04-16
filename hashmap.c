@@ -65,7 +65,10 @@ void insertMap(HashMap * map, char * key, void * value) {
         posicion += 1;
     } //si es null significa que la posicion esta desocupada
     if (map -> buckets[posicion] -> key != key){
-        return;
+        if (map -> buckets[posicion] -> key == NULL){
+            map -> buckets[posicion] -> key = key;
+            map -> buckets[posicion] -> value = value;
+        }
     }
     /*if (map -> buckets[posicion] -> key != key){
         map -> buckets[posicion] -> key = key;
