@@ -71,7 +71,12 @@ void insertMap(HashMap * map, char * key, void * value) {
     
     if (map -> buckets[posicion] == NULL){
         map -> buckets[posicion] = createPair(key, value);
+    } else{
+        map -> buckets[posicion] -> key = key;
+        map -> buckets[posicion] -> value = value;
     }
+    map -> size += 1;
+    map -> current = posicion;
 }
 
 // 3. Implemente la función Pair * searchMap(HashMap * map, char * key), la cual retorna el Pair asociado a la clave ingresada. 
