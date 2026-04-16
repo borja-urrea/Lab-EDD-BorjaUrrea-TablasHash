@@ -59,15 +59,18 @@ HashMap * createMap(long capacity) {
 // No inserte claves repetidas. Recuerde que el arreglo es circular. Recuerde actualizar la variable size.
 
 void insertMap(HashMap * map, char * key, void * value) {
-    long posicion = hash(key, map->capacity);
-    while (map -> buckets[posicion] != NULL){
-        //si es distinto de null esta ocupado
-        posicion += 1;
-    } //si es null significa que la posicion esta desocupada
-    if (posicion > map -> capacity) return;
+    if (map == NULL || key == NULL);
     
-    if (map -> buckets[posicion] -> key != key){
-        map -> buckets[posicion] -> key = key;
+    long posicion = hash(key, map->capacity);
+    while (map -> buckets[posicion] != NULL && map -> buckets[posicion] -> key != NULL){
+        if (is_equal(map -> buckets[posicion] -> key, key) == 1){
+            return; 
+        }    
+        posicion = (posicion + 1) % map -> capacity;
+    } 
+    
+    if (map -> buckets[posicion] == NULL){
+        map -> buckets[posicion] = createPair(key, value);
     }
 }
 
