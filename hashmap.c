@@ -59,7 +59,16 @@ HashMap * createMap(long capacity) {
 // No inserte claves repetidas. Recuerde que el arreglo es circular. Recuerde actualizar la variable size.
 
 void insertMap(HashMap * map, char * key, void * value) {
-
+    long posicion = hash(key, map->capacity);
+    while (map -> buckets[posicion] != NULL){
+        //si es distinto de null esta ocupado
+        posicion += 1;
+    } //si es null significa que la posicion esta desocupada
+    if (bukects[posicion] -> key != key){
+        buckets[posicion] -> key = key;
+        buckets[posicion] -> value = value; 
+    }
+    return;
 }
 
 // 3. Implemente la función Pair * searchMap(HashMap * map, char * key), la cual retorna el Pair asociado a la clave ingresada. 
