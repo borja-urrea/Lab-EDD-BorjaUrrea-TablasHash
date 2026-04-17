@@ -45,8 +45,14 @@ int is_equal(void* key1, void* key2){
 // Inicialice el índice current a -1.
 
 HashMap * createMap(long capacity) {
+    HashMap * map = (HashMap*)malloc(sizeof(HashMap));
+    if (map == NULL) return NULL;
 
-    return NULL;
+    map -> buckets = (Pair **)calloc(capacity, sizeof(Pair *));
+    map -> size = 0;
+    map -> capacity = capacity;
+    map -> current = -1;
+    return map;
 }
 
 // 2. Implemente la función void insertMap(HashMap * map, char * key, void * value). 
@@ -108,7 +114,7 @@ void eraseMap(HashMap * map,  char * key) {
 // Recuerde actualizar el índice.
 
 Pair * firstMap(HashMap * map) {
-    if (map == NULL && map -> size == 0) return NULL;
+    if (map == NULL || map -> size == 0) return NULL;
 
     for (long i =0; i < map -> capacity; i++){
         if (map -> buckets[i] != NULL && map -> buckets[i] -> key !=NULL){
