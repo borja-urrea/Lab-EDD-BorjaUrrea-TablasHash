@@ -110,7 +110,7 @@ void eraseMap(HashMap * map,  char * key) {
 Pair * firstMap(HashMap * map) {
     for (long i =0; i < map -> capacity; i++){
         if (map -> buckets[i] != NULL && map -> buckets[i] -> key !=NULL){
-            return map->buckets[pos];
+            return map->buckets[i];
         }
     }
     return NULL;
@@ -119,9 +119,9 @@ Pair * firstMap(HashMap * map) {
 Pair * nextMap(HashMap * map) {
     long pos = (map -> current +1);
     for (long i = pos; i < map -> capacity; i ++){
-        if (map -> buckets[pos] != NULL && map -> buckets[pos] -> key != NULL){
-            map -> current = pos;
-            return map -> buckets[pos];
+        if (map -> buckets[i] != NULL && map -> buckets[i] -> key != NULL){
+            map -> current = i;
+            return map -> buckets[i];
         }
     }
     return NULL;
