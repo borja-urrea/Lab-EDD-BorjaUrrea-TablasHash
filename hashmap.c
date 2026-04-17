@@ -162,11 +162,19 @@ Pair * nextMap(HashMap * map) {
 
 void enlarge(HashMap * map) {
     enlarge_called = 1; //no borrar (testing purposes)
+    if (map == NULL) return;
 
+    Pair ** antiguo = map -> buckets;
+    long tallaAntigua = map -> capacity;
+    map -> capacity *= 2;
+    map -> buckets = (Pair **)calloc(map -> capacity, sizeof(Pair*));
 
+    map -> size = 0;
+    for(long i = 0; i < tallaAntigua; i ++){
+        if (antiguo[i] != NULL && antiguo[i] -> key != NULL){
+            insertMap(map, antiguo[i] -> key, antiguo [i] -> value);
+            free(antiguo[i]);
+        }
+    }
+    free(antiguo);
 }
-
-
-
-
-
