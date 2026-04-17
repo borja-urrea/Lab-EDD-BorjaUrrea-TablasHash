@@ -84,3 +84,15 @@ hashmap.c:113:23: error: returning ‘Pair **’ from a function with incompatib
   113 |             return map->buckets;
       |                    ~~~^~~~~~~~~
 7821fb8
+Fri Apr 17 01:09:56 PM UTC 2026: 
+ hashmap.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+Compilation failed
+In file included from test.c:5:
+hashmap.c: In function ‘firstMap’:
+hashmap.c:113:33: error: ‘pos’ undeclared (first use in this function); did you mean ‘pow’?
+  113 |             return map->buckets[pos];
+      |                                 ^~~
+      |                                 pow
+hashmap.c:113:33: note: each undeclared identifier is reported only once for each function it appears in
+569c32b
