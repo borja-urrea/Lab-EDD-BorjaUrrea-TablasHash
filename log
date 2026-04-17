@@ -74,3 +74,13 @@ Thu Apr 16 08:45:30 PM UTC 2026:
  tests:  4|5
 total_score: 15/60
 5d6da20
+Fri Apr 17 01:09:37 PM UTC 2026: 
+ hashmap.c | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
+Compilation failed
+In file included from test.c:5:
+hashmap.c: In function ‘firstMap’:
+hashmap.c:113:23: error: returning ‘Pair **’ from a function with incompatible return type ‘Pair *’ [-Wincompatible-pointer-types]
+  113 |             return map->buckets;
+      |                    ~~~^~~~~~~~~
+7821fb8

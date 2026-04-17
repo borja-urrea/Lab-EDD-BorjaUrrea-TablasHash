@@ -108,12 +108,22 @@ void eraseMap(HashMap * map,  char * key) {
 // Recuerde actualizar el índice.
 
 Pair * firstMap(HashMap * map) {
-
+    for (long i =0; i < map -> capacity; i++){
+        if (map -> buckets[i] != NULL && map -> buckets[i] -> key !=NULL){
+            return map->buckets;
+        }
+    }
     return NULL;
 }
 
 Pair * nextMap(HashMap * map) {
-
+    long pos = (map -> current +1);
+    for (long i = pos; i < map -> capacity; i ++){
+        if (map -> buckets[pos] != NULL && map -> buckets[pos] -> key != NULL){
+            map -> current = pos;
+            return map -> buckets[pos];
+        }
+    }
     return NULL;
 }
 
